@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi Tiết Sản Phẩm</title>
+<link rel="stylesheet" href="chi_tiết.css">
+</head>
+<body>
+
+
+  <!-- Khung chi tiết sản phẩm -->
+  <div class="detail-container">
+    <div class="product-image"><img src="../image_folder/scarf.jpg" alt="scarf" width="250px"  height="200px"></div>
+    
+    <div class="product-info">
+      <h2>Khăn Choàng Cổ</h2>
+      <div class="price">75.000đ</div>
+      <p class="desc">
+        Khăn len dệt kim mềm mịn dài 80cm, tông màu đỏ rực rỡ đặc trưng mùa lễ hội. Chất liệu len ấm áp, không xù lông, món quà tinh tế để giữ ấm cho người thương trong mùa đông giá lạnh.
+      </p>
+
+      <!-- Chọn số lượng -->
+      <div class="quantity-box">
+        <span>Số lượng:</span>
+        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+        <span id="qty" style="font-weight: bold; font-size: 18px;">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <!-- Nút thao tác -->
+      <div class="btn-group">
+        <button class="order-btn" onclick="buyNow()">🛒 Đặt Mua Ngay</button>
+        <a href="../shop.html" class="back-btn">← Quay lại</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let quantity = 1;
+    const unitPrice = 75000;
+
+    function changeQty(amount) {
+      quantity += amount;
+      if (quantity < 1) quantity = 1;
+      document.getElementById("qty").innerText = quantity;
+    }
+
+    function buyNow() {
+      let total = quantity * unitPrice;
+      alert("Đã đặt mua " + quantity + " Khăn choàng cổ!\nTổng tiền: " + total.toLocaleString("vi-VN") + "đ");
+    }
+  </script>
+
+</body>
+</html>

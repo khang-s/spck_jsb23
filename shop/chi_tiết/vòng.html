@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi Tiết Sản Phẩm</title>
+<link rel="stylesheet" href="chi_tiết.css">
+</head>
+<body>
+
+
+  <!-- Khung chi tiết sản phẩm -->
+  <div class="detail-container">
+    <div class="product-image"><img src="../image_folder/ring.jpg" alt="ring" width="250px"  height="200px"></div>
+    
+    <div class="product-info">
+      <h2>Vòng Quyệt Quế</h2>
+      <div class="price">120.000đ</div>
+      <p class="desc">
+Vòng nguyệt quế đường kính 30cm kết từ cành thông xanh, điểm xuyết lát cam khô, quả thông thật và nơ đỏ truyền thống. Treo trước cửa ra vào mang ý nghĩa cầu bình an, may mắn và chào đón khách quý ghé thăm mùa Giáng sinh.
+
+      <!-- Chọn số lượng -->
+      <div class="quantity-box">
+        <span>Số lượng:</span>
+        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+        <span id="qty" style="font-weight: bold; font-size: 18px;">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <!-- Nút thao tác -->
+      <div class="btn-group">
+        <button class="order-btn" onclick="buyNow()">🛒 Đặt Mua Ngay</button>
+        <a href="../shop.html" class="back-btn">← Quay lại</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let quantity = 1;
+    const unitPrice = 120000;
+
+    function changeQty(amount) {
+      quantity += amount;
+      if (quantity < 1) quantity = 1;
+      document.getElementById("qty").innerText = quantity;
+    }
+
+    function buyNow() {
+      let total = quantity * unitPrice;
+      alert("Đã đặt mua " + quantity + " Vòng Nguyệt Quế!\nTổng tiền: " + total.toLocaleString("vi-VN") + "đ");
+    }
+  </script>
+
+</body>
+</html>

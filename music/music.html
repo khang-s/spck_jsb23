@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Âm nhạc</title>
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+  <header>
+    <div class="menu">
+      <div><img src="https://tse1.mm.bing.net/th/id/OIP.fE3miukidcfEwthGgc4GCAHaHk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo" heigh="120px" width="80px"></div>
+      <div class="menu-items">
+ <a href="../home/home.html" class="btn-red">Trang Chủ</a>
+  <a href="../music/music.html" class="btn-red">Âm Nhạc</a>
+   <a href="../shop/shop.html" class="btn-red">Mua Hàng</a>
+ <a href="../register/register.html" class="btn-red">Đăng Ký</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="banner">
+    <h1>Âm Nhạc</h1>
+</div>
+    <div class="content-container">
+    <h2>🎵 Playlist Giáng Sinh</h2>
+    <p>Chọn bài hát bạn muốn thưởng thức:</p>
+
+    <!-- Thẻ audio dùng chung cho toàn bộ playlist -->
+    <audio id="christmasAudio"></audio>
+
+    <!-- Danh sách các nút bài hát -->
+    <div class="playlist">
+      <button class="music-btn" onclick="playTrack('alliwant.mp3', this)">
+        ▶ All I Want for Christmas Is You
+      </button>
+
+      <button class="music-btn" onclick="playTrack('jinglebell.mp3', this)">
+        ▶ Jingle Bells
+      </button>
+
+      <button class="music-btn" onclick="playTrack('jinglerock.mp3', this)">
+        ▶ Jingle Bell Rock
+      </button>
+
+      <button class="music-btn" onclick="playTrack('lastchrismas.mp3', this)">
+        ▶ Last Christmas
+      </button>
+    </div>
+  </div>
+  
+  <script>
+    const audio = document.getElementById("christmasAudio");
+    let currentBtn = null;
+    //function (hàm) là đoạn code được gói gọn để dùng cho các chức năng,
+    //gọi lệnh function sẽ giúp viết nhanh hơn thay vì phải viết lại toàn bộ code
+    function playTrack(fileName, btn) {
+      // Nếu bấm vào đúng bài đang phát -> Tắt nhạc
+      if (currentBtn === btn && !audio.paused) {
+        audio.pause();
+        btn.innerText = btn.innerText.replace("⏸", "▶");
+        btn.style.backgroundColor = "#27ae60";
+        currentBtn = null;
+        return;
+      }
+
+      // Khôi phục nút cũ nếu đang phát bài khác
+      if (currentBtn) {
+        currentBtn.innerText = currentBtn.innerText.replace("⏸", "▶");
+        currentBtn.style.backgroundColor = "#27ae60";
+      }
+
+      // Phát bài mới
+      audio.src = fileName;
+      audio.play();
+      btn.innerText = btn.innerText.replace("▶", "⏸");
+      btn.style.backgroundColor = "#c0392b"; // Đổi sang màu đỏ khi đang phát
+      currentBtn = btn;
+    }
+
+    // Tự động đưa nút về trạng thái ban đầu khi phát xong bài
+    audio.onended = function() {
+      if (currentBtn) {
+        currentBtn.innerText = currentBtn.innerText.replace("⏸", "▶");
+        currentBtn.style.backgroundColor = "#27ae60";
+        currentBtn = null;
+      }
+    };
+  </script>
+  </main>
+  <footer>
+  <h3>🎄 Christmasverse</h3>
+  <div class="footer-links">
+    <a href="../home/home.html">Trang Chủ</a>
+    <a href="music.html">Âm Nhạc</a>
+    <a href="../shop/shop.html">Mua Hàng</a>
+    <a href="../register/register.html">Tài Khoản</a>
+  </div>
+  <p>📍 Địa chỉ: Phường Mễ Trì, Số 90, Hà Nội</p>
+  <p>Hơi ấm lễ hội, âm nhạc và những món quà ngọt ngào.</p>
+    <p>Số điện thoại : 012 345 6789</p>
+  <p class="copyright">&copy; 2026 Christmasverse. All rights reserved.</p>
+</footer>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    /* Khung chứa để căn giữa các nút (tùy chọn) */
+.button-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+/* Kiểu dáng chung cho cả hai nút */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Nút Màu Xanh (Xanh lá thông Christmasverse) */
+.btn-green {
+  background-color: #1b4332;
+  color: #fef08a;
+  border: 1px solid #d4af37;
+}
+
+.btn-green:hover {
+  background-color: #2d6a4f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(27, 67, 50, 0.25);
+}
+
+/* Nút Màu Đỏ (Đỏ lễ hội) */
+.btn-red {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+.btn-red:hover {
+  background-color: #991b1b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(185, 28, 28, 0.3);
+}
+  </style>
+</head>
+<body>
+  <div class="button-container">
+  <!-- Nút Màu Xanh -->
+  <a href="#" class="btn btn-green">🎄 Nút Màu Xanh</a>
+
+  <!-- Nút Màu Đỏ -->
+  <a href="#" class="btn btn-red">🎁 Nút Màu Đỏ</a>
+</div>
+</body>
+</html>

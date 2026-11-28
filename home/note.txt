@@ -1,0 +1,6 @@
+1.sửa lại màu nút của phần header
+2.chọn màu nền nhạt đi
+3.thêm footer
+4.thêm banner chuyển động
+5.chỉnh button
+6.thên chi tiết cho web

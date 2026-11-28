@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi Tiết Sản Phẩm</title>
+<link rel="stylesheet" href="chi_tiết.css">
+</head>
+<body>
+
+
+  <!-- Khung chi tiết sản phẩm -->
+  <div class="detail-container">
+    <div class="product-image"><img src="../image_folder/bottle.jpg" alt="bottle" width="250px"  height="200px"></div>
+    
+    <div class="product-info">
+      <h2>Bình nước giữ nhiệt</h2>
+      <div class="price">100.000đ</div>
+      <p class="desc">
+        Dung tích 500ml, lõi thép không gỉ cao cấp giúp giữ nhiệt đồ uống suốt 12 tiếng. In họa tiết ông già Noel và tuần lộc siêu đáng yêu trên nền đỏ lễ hội, cực kỳ tiện lợi mang đi học, đi làm.
+      </p>
+
+      <!-- Chọn số lượng -->
+      <div class="quantity-box">
+        <span>Số lượng:</span>
+        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+        <span id="qty" style="font-weight: bold; font-size: 18px;">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <!-- Nút thao tác -->
+      <div class="btn-group">
+        <button class="order-btn" onclick="buyNow()">🛒 Đặt Mua Ngay</button>
+        <a href="../shop.html" class="back-btn">← Quay lại</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let quantity = 1;
+    const unitPrice = 100000;
+
+    function changeQty(amount) {
+      quantity += amount;
+      if (quantity < 1) quantity = 1;
+      document.getElementById("qty").innerText = quantity;
+    }
+
+    function buyNow() {
+      let total = quantity * unitPrice;
+      alert("Đã đặt mua " + quantity + " Bình nước giữ nhiệt!\nTổng tiền: " + total.toLocaleString("vi-VN") + "đ");
+    }
+  </script>
+
+</body>
+</html>
