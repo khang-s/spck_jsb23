@@ -6,11 +6,21 @@
 <link rel="stylesheet" href="chi_tiết.css">
 </head>
 <body>
-
-
+  <header>
+    <div class="menu">
+      <div><img src="https://tse1.mm.bing.net/th/id/OIP.fE3miukidcfEwthGgc4GCAHaHk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="logo" heigh="120px" width="80px"></div>
+      <div class="menu-items">
+ <a href="../index.html" class="btn-red">Trang Chủ</a>
+  <a href="../music/music.html" class="btn-red">Âm Nhạc</a>
+   <a href="../shop/shop.html" class="btn-red">Mua Hàng</a>
+ <a href="../register/register.html" class="btn-red">Đăng Ký</a>
+      </div>
+    </div>
+  </header>
+<main>
   <!-- Khung chi tiết sản phẩm -->
   <div class="detail-container">
-    <div class="product-image"><img src="../image_folder/bottle.jpg" alt="bottle" width="250px"  height="200px"></div>
+    <div class="product-image"><img src="./image_folder/bottle.jpg" alt="bottle" width="250px"  height="200px"></div>
     
     <div class="product-info">
       <h2>Bình nước giữ nhiệt</h2>
@@ -30,7 +40,7 @@
       <!-- Nút thao tác -->
       <div class="btn-group">
         <button class="order-btn" onclick="buyNow()">🛒 Đặt Mua Ngay</button>
-        <a href="../shop.html" class="back-btn">← Quay lại</a>
+        <a href="../shop/shop.html" class="back-btn">← Quay lại</a>
       </div>
     </div>
   </div>
@@ -50,6 +60,19 @@
       alert("Đã đặt mua " + quantity + " Bình nước giữ nhiệt!\nTổng tiền: " + total.toLocaleString("vi-VN") + "đ");
     }
   </script>
-
+</main>
+   <footer>
+  <h3>🎄 Christmasverse</h3>
+  <div class="footer-links">
+    <a href="../index.html">Trang Chủ</a>
+    <a href="../music/music.html">Âm Nhạc</a>
+    <a href="../shop/shop.html">Mua Hàng</a>
+    <a href="../login/login.html">Tài Khoản</a>
+  </div>
+  <p>📍 Địa chỉ: Phường Mễ Trì, Số 90, Hà Nội</p>
+  <p>Hơi ấm lễ hội, âm nhạc và những món quà ngọt ngào.</p>
+  <p>Số điện thoại : 012 345 6789</p>
+  <p class="copyright">&copy; 2026 Christmasverse. All rights reserved.</p>
+</footer>
 </body>
 </html>
